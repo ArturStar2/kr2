@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+     <title>Публикации</title>
+      <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/uikit@3.19.4/dist/css/uikit.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.19.4/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.19.4/dist/js/uikit-icons.min.js"></script>
+</head>
+<body>
+
+<h2>Фильтры</h2>
+<form method="get">
+    <input type="text" name="search" placeholder="Поиск по названию">
+
+    <select name="author">
+        <option value="">Все авторы</option>
+        {% for author in authors %}
+            <option value="{{ author.id }}">{{ author.fio }}</option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Применить</button>
+</form>
+
+<hr>
+
+<h2>Список публикаций</h2>
+<table>
+    <tr>
+        <th>Название</th>
+        <th>Дата</th>
+        <th>Журнал</th>
+        <th>Авторы</th>
+    </tr>
+
+    {% for p in publications %}
+    <tr>
+        <td>{{ p.title }}</td>
+        <td>{{ p.date }}</td>
+        <td>{{ p.journal.name }}</td>
+        <td>
+            {% for a in p.authors.all %}
+                {{ a.fio }} ({{ a.organization }})<br>
+            {% endfor %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<hr>
+
+<h2>Добавить статью</h2>
+<form method="post">
+    {% csrf_token %}
+
+    <input type="text" name="title" placeholder="Название"><br><br>
+    <input type="date" name="date"><br><br>
+
+    <select name="journal">
+        {% for j in journals %}
+            <option value="{{ j.id }}">{{ j.name }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <select name="authors" multiple>
+        {% for a in authors %}
+            <option value="{{ a.id }}">{{ a.fio }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <button type="submit">Добавить</button>
+</form>
+</body>
+</html>
